@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<title>Hitster</title>
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Hitster">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="apple-touch-icon" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAALQAAAC0CAIAAACyr5FlAAADH0lEQVR4nO3dzVHjQBSFUTE1ERAOkxqzIjbCYWKYhauEjbiyjH/6tfqcLSxU1R/PKj3bPL2+fEzwnV+tL4C6xEEkDiJxEImDSBxE4iASB5E4iMRBJA4icRCJg0gcROIgEgeROIjEQSQOInEQiYNIHETiIBIHkTiIxEEkDiJxEImD6HfrCxjL2/tz+tHfP/8eeSVbmBxEJsfdrUyL4sRxe/3W8IU4rrWbFJbEcZkdp7AkjjVDpbAkjk+Dp7A0dBxqWDdQHFK41G7jkML1PCElEgeROIjEQSQOInEQiYNIHETiINrtE9JS5veH9vXcVhx3UfDdwj8gjhvYRwpL4rjYXlNYEscZ46SwJI4TI6ewNHocalgxYhyC2MhDMCJxEImDSBxE4iASB5E4iMRBJA4icRCJg0gcROIgEgeROIjEQSQOInEQiYNIHETiIBIH0YgfTbiVsx+Z7/0zEOK42PavUZh/s9NKxLHVNV+t0dfXcszcc2zS6eleyeQ4Y8wsDkyONSOXMYljxeBlTOJIlDGJ41vKOBAHkTi+MjZm4iASxwlj45g4iMRB1Mfj890vx2sqHcc4y/GaKsYx4HK8pnL3HE63jkJxvL0/Ny+j1atSzVfDKnE0z4KlEnGUKuPxf8Q1x8ZUIY5SZXCscRw1y3jkn3LZsTE1j6Osx5xZ5TKmtnHUHBuze59c8TImk2Pd/c6vfhlTwyekxcfG7HCKN7zaLrI4MDk2udWJdlTGVHO3UtM1/3K8ryZm4rjY9ko6bWImjp/r/ezPcs9BJA6iZnFYjtdnchC1jMNyvDiTg6hxHJbjlbWfHJbjZbWPY7Icr6pEHNPwy/Ganl5fPlpfw4kxl+M1VZkcszGX4zWVmxzHxlmO11Q6jtnul+M19REHTZS756AOcRCJg0gcROIgEgeROIjEQSQOInEQiYNIHETiIBIHkTiIxEEkDiJxEImDSBxE4iASB5E4iMRBJA4icRCJg0gcROIgEgeROIjEQSQOInEQiYNIHETiIBIHkTiIxEEkDiJxEImDSBxE4iASB5E4iMRBJA4icRCJg0gcROIg+g9iH5lXfGKJSwAAAABJRU5ErkJggg==">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+:root{--bg:#fff;--fg:#1a1a2e;--card:#f1f1f7;--acc:#7c3aed;--mut:#666;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#14141f;--fg:#f1f1f7;--card:#22223a;--mut:#aaa}}
+:root[data-theme="dark"]{--bg:#14141f;--fg:#f1f1f7;--card:#22223a;--mut:#aaa}
+body{margin:0 auto;background:var(--bg);color:var(--fg);font-family:system-ui,sans-serif;padding:14px;max-width:520px}
+h1{font-size:22px;margin:4px 0 12px}
+#v{width:100%;border-radius:14px;background:#000;aspect-ratio:1/1;object-fit:cover}
+button,.btn{background:var(--acc);color:#fff;border:0;border-radius:12px;padding:14px;font-size:16px;width:100%;margin-top:10px;display:block;text-align:center;text-decoration:none;box-sizing:border-box}
+button.sec{background:var(--bg);color:var(--fg);border:1px solid #8886}
+.card{background:var(--card);border-radius:14px;padding:14px;margin-top:12px}
+.mut{color:var(--mut);font-size:13px;margin-top:4px;word-break:break-all}
+.big{font-size:22px;font-weight:700;margin-top:8px}
+input[type=text]{width:100%;box-sizing:border-box;padding:10px;border-radius:8px;border:1px solid #8884;background:var(--bg);color:var(--fg);font-size:15px;margin-top:6px}
+#ov{display:none;position:fixed;inset:0;background:#000;z-index:50;flex-direction:column;padding:env(safe-area-inset-top,0px) 10px env(safe-area-inset-bottom,0px)}
+#ov.on{display:flex}
+#med{flex:1;min-height:0;display:flex;align-items:center;justify-content:center}
+#med img,#med video{max-width:100%;max-height:100%}
+</style>
+</head>
+<body>
+<h1>🎵 Hitster Scanner</h1>
+<video id="v" playsinline muted></video>
+<button id="start">Camera starten</button>
+<button class="sec" id="snap">📷 Foto van QR nemen</button>
+<input id="sin" type="file" accept="image/*" capture="environment" hidden>
+<div id="res"></div>
+
+<div class="card">
+<b>Foto's en filmpjes</b>
+<div class="mut">Kies de bestanden uit Bestanden › Downloads › katjeskelder. Het jaartal moet in de bestandsnaam staan.</div>
+<button id="pick">Bestanden kiezen</button>
+<input id="fin" type="file" accept="image/*,video/*" multiple hidden>
+<div class="mut" id="count"></div>
+<button class="sec" id="reset">Tellers terugzetten</button>
+</div>
+
+<div class="card">
+<b>Handmatig</b>
+<input type="text" id="man" placeholder="Plak QR-tekst of typ een jaartal">
+<button class="sec" id="manbtn">Verwerk</button>
+</div>
+
+<div id="ov"><div id="med"></div><button id="close">Sluiten</button></div>
+
+<script src="https://cdn.jsdelivr.net/npm/jsqr@1.4.0/dist/jsQR.js"></script>
+<script>
+const $=id=>document.getElementById(id);
+const esc=s=>s.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+let idx={},byYear={},db=null,pending=null,curUrl=null;
+try{idx=JSON.parse(localStorage.getItem('idx')||'{}')}catch(e){}
+const saveIdx=()=>{try{localStorage.setItem('idx',JSON.stringify(idx))}catch(e){}};
+
+// opslag van bestanden (IndexedDB), mag falen
+function openDB(){return new Promise(r=>{try{const q=indexedDB.open('hitster',1);q.onupgradeneeded=()=>q.result.createObjectStore('f',{keyPath:'name'});q.onsuccess=()=>r(q.result);q.onerror=()=>r(null)}catch(e){r(null)}})}
+function dbAll(){return new Promise(r=>{if(!db)return r([]);try{const q=db.transaction('f').objectStore('f').getAll();q.onsuccess=()=>r(q.result);q.onerror=()=>r([])}catch(e){r([])}})}
+function dbSet(list){return new Promise(r=>{if(!db)return r();try{const t=db.transaction('f','readwrite'),s=t.objectStore('f');s.clear();list.forEach(x=>s.put({name:x.name,blob:x.blob}));t.oncomplete=()=>r();t.onerror=()=>r()}catch(e){r()}})}
+
+function index(list){
+  byYear={};let n=0;
+  list.slice().sort((a,b)=>a.name.localeCompare(b.name,undefined,{numeric:true})).forEach(f=>{
+    const y=f.name.match(/(1[5-9]\d\d|20\d\d)/);if(!y)return;
+    (byYear[y[1]]=byYear[y[1]]||[]).push(f);n++;
+  });
+  $('count').textContent=n+' bestanden voor '+Object.keys(byYear).length+' jaren geladen';
+}
+(async()=>{db=await openDB();index(await dbAll())})();
+$('pick').onclick=()=>$('fin').click();
+$('fin').onchange=async e=>{
+  const list=[...e.target.files].map(f=>({name:f.name,blob:f}));
+  index(list);await dbSet(list);idx={};saveIdx();
+};
+$('reset').onclick=()=>{idx={};saveIdx();show('<b>Tellers teruggezet</b>')};
+
+function show(h){$('res').innerHTML='<div class="card">'+h+'</div>'}
+
+function openYear(y){
+  const list=byYear[y];
+  if(!list||!list.length){show('<b>Geen bestand gevonden</b><div class="mut">Kies eerst de bestanden, of er is niets voor dit jaartal.</div>');return;}
+  const i=(idx[y]||0)%list.length,f=list[i];
+  idx[y]=(i+1)%list.length;saveIdx();
+  pending={year:y,name:f.name};
+  curUrl=URL.createObjectURL(f.blob);
+  const isV=(f.blob.type||'').startsWith('video')||/\.(mp4|mov|m4v|webm)$/i.test(f.name);
+  $('med').innerHTML=isV?'<video controls playsinline autoplay></video>':'<img alt="">';
+  const el=$('med').firstChild;el.src=curUrl;
+  if(isV)el.play().catch(()=>{});
+  $('ov').classList.add('on');
+  $('res').innerHTML='';
+}
+$('close').onclick=()=>{
+  $('ov').classList.remove('on');$('med').innerHTML='';
+  if(curUrl){URL.revokeObjectURL(curUrl);curUrl=null}
+  show('<b>Bestand gesloten</b><button id="rv">Toon jaartal</button>');
+  $('rv').onclick=()=>{show('<b>Jaartal</b><div class="big">'+esc(pending.year)+'</div><div class="mut">'+esc(pending.name)+'</div>');pending=null};
+};
+
+function handle(t){
+  if($('ov').classList.contains('on'))return;
+  t=t.trim();
+  let m=t.match(/spotify:track:(\w+)/);
+  if(m)t='https://open.spotify.com/track/'+m[1];
+  if(/(hitster|spotify|deezer|music\.apple)/i.test(t)){
+    if(!/^https?:\/\//i.test(t))t='https://'+t;
+    show('<b>🎵 Hitster-nummer</b><a class="btn" target="_blank" rel="noopener" href="'+esc(t)+'">▶ Afspelen</a>');return;
+  }
+  m=t.match(/\b(1[5-9]\d\d|20\d\d)\b/);
+  if(m&&t.length<40){openYear(m[1]);return;}
+  if(/^https?:\/\//i.test(t)){show('<b>🔗 Link gescand</b><div class="mut">'+esc(t)+'</div><a class="btn" target="_blank" rel="noopener" href="'+esc(t)+'">Openen</a>');return;}
+  show('<b>Onbekende code</b><div class="mut">'+esc(t)+'</div>');
+}
+$('snap').onclick=()=>$('sin').click();
+$('sin').onchange=async e=>{
+  const f=e.target.files[0];e.target.value='';if(!f)return;
+  try{
+    let bm;try{bm=await createImageBitmap(f)}catch(x){bm=await new Promise((ok,no)=>{const im=new Image();im.onload=()=>ok(im);im.onerror=no;im.src=URL.createObjectURL(f)})}
+    const s=Math.min(1,1200/Math.max(bm.width,bm.height));
+    cv.width=Math.round(bm.width*s);cv.height=Math.round(bm.height*s);cx.drawImage(bm,0,0,cv.width,cv.height);
+    const d=cx.getImageData(0,0,cv.width,cv.height),c=jsQR(d.data,d.width,d.height,{inversionAttempts:'attemptBoth'});
+    if(c&&c.data)handle(c.data);else show('<b>Geen QR gevonden</b><div class="mut">Probeer nog eens, dichterbij en scherp.</div>');
+  }catch(err){show('<b>Foto lezen mislukt</b><div class="mut">'+esc(String(err&&err.name||err))+'. Is het een HEIC-foto? Zet op iPhone Instellingen › Camera › Formaten op Meest compatibel.</div>')}
+};
+$('manbtn').onclick=()=>{if($('man').value.trim())handle($('man').value)};
+
+let last='',lastSeen=0;
+$('start').onclick=async()=>{
+  try{
+    const s=await navigator.mediaDevices.getUserMedia({video:{facingMode:'environment'}});
+    const v=$('v');v.srcObject=s;await v.play();$('start').style.display='none';loop();
+  }catch(e){show('<b>Camera niet beschikbaar</b><div class="mut">('+esc(String(e.name||e))+') Geef cameratoegang, of gebruik de knop "Foto van QR nemen". Dat werkt altijd.</div>')}
+};
+const cv=document.createElement('canvas'),cx=cv.getContext('2d',{willReadFrequently:true});
+function loop(){
+  const v=$('v'),now=Date.now();
+  if(v.videoWidth){
+    cv.width=v.videoWidth;cv.height=v.videoHeight;cx.drawImage(v,0,0);
+    const d=cx.getImageData(0,0,cv.width,cv.height);
+    const c=jsQR(d.data,d.width,d.height);
+    if(c&&c.data){
+      if(c.data!==last||now-lastSeen>1500){if(navigator.vibrate)navigator.vibrate(60);handle(c.data)}
+      last=c.data;lastSeen=now;
+    }else if(now-lastSeen>1500)last='';
+  }
+  requestAnimationFrame(loop);
+}
+</script>
+</body>
+</html>
